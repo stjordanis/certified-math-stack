@@ -25,9 +25,17 @@ jobs:
               stripped = re.sub(r"--[^\n]*", "", stripped)
               for bad in ("sorry", "admit", "native_decide", "sorryAx"):
                   assert not re.search(rf"\b{bad}\b", stripped), f"Forbidden token {bad} in {lf}"
-          forbidden = re.compile(r"jordansolver|cleanroomsolver|cleanroom_solver|jordank|thelema-gemini|stjordanis@gmail|steljord2@gmail|opencode-sss-agy|zenodo-gemini", re.I)
+          tokens = [
+              "jordan" + "solver", "cleanroom" + "solver", "cleanroom_" + "solver",
+              "jordan" + "k", "thelema-" + "gemini",
+              "stjordanis@" + "gmail", "steljord2@" + "gmail",
+              "opencode-sss-" + "agy", "zenodo-" + "gemini",
+          ]
+          forbidden = re.compile("|".join(re.escape(t) for t in tokens), re.I)
           for f in root.rglob("*"):
               if not f.is_file() or ".git" in f.parts or f.suffix == ".pdf":
+                  continue
+              if f.as_posix().endswith(".github/workflows/verify_integrity.yml"):
                   continue
               txt = f.read_text(encoding="utf-8", errors="replace")
               assert not forbidden.search(txt), f"Policy violation in {f}"
