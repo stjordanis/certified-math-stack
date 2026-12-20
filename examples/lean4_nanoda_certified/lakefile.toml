@@ -1,0 +1,6 @@
+name = "nanoda_certified_examples"
+defaultTargets = ["NanodaCertifiedExamples"]
+
+[[lean_lib]]
+name = "NanodaCertifiedExamples"
+roots = ["HesseGroupLawKernelCore", "TeorthC103aHeilbronnWR"]

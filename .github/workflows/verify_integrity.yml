@@ -1,0 +1,35 @@
+name: Verify Certified Math Stack Integrity
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify SHA256SUMS.txt
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Verify Lean examples hygiene & zero-leak policy
+        run: |
+          python3 - << 'EOF'
+          import re
+          from pathlib import Path
+          root = Path(".")
+          for lf in root.glob("examples/**/*.lean"):
+              txt = lf.read_text(encoding="utf-8")
+              stripped = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              stripped = re.sub(r"--[^\n]*", "", stripped)
+              for bad in ("sorry", "admit", "native_decide", "sorryAx"):
+                  assert not re.search(rf"\b{bad}\b", stripped), f"Forbidden token {bad} in {lf}"
+          forbidden = re.compile(r"jordansolver|cleanroomsolver|cleanroom_solver|jordank|thelema-gemini|stjordanis@gmail|steljord2@gmail|opencode-sss-agy|zenodo-gemini", re.I)
+          for f in root.rglob("*"):
+              if not f.is_file() or ".git" in f.parts or f.suffix == ".pdf":
+                  continue
+              txt = f.read_text(encoding="utf-8", errors="replace")
+              assert not forbidden.search(txt), f"Policy violation in {f}"
+          print("PASS: SHA256SUMS, Lean zero-sorry hygiene, and zero-leak checks all green.")
+          EOF
