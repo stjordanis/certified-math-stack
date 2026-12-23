@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this toolchain survey, portable agent skill bundle, or dual-kernel verification scripts, please cite it as below."
 title: "Certified Math Stack: A Dual-Verified 63-Tool Frontier Computer-Assisted Proof Stack and Portable Cross-Agent Skill"
-version: "1.0.0"
-date-released: "2026-12-21"
+version: "1.1.0"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/stjordanis/certified-math-stack"
 authors:

@@ -10,6 +10,8 @@ Operational playbook distilled from forensic study of all **11 files (10 problem
 
 > **Epistemic Ground Rule:** Reasoning traces are *discovery engines*, NEVER proof certificates. Informal self-audits catch 90%+ of structural errors early, but **only** machine-checked Lean 4.33.1 proofs (0 `sorry`), exact rational/LRAT/VIPR certificates, or rigorous ball enclosures (`python-flint`) promote a claim to Tier 1 / Tier 2 (`MATH-INV-01`).
 
+> **Multi-Agent Orchestration Companion:** When scaling these single-trace tactics into prover/verifier *rounds* on an open problem (orchestrator + parallel briefed provers + dual adversarial verifiers + verified-lemma/dead-end ledgers + abstention gates + Lean AND-OR blueprint DAGs), follow the Google Cogentic/Aletheia/LEAP distillation in the `certified-math-stack` skill: `certified-math-stack/references/google-proof-discovery-protocol.md` (SKILL.md section 5 has the 8-step loop).
+
 ---
 
 ## 1. Phase 0 — Bi-Directional Triage & Assumption Edge-Probing (Before Sinking Compute)
