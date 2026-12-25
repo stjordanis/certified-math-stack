@@ -129,3 +129,46 @@ rec = guess([1, 1, 2, 5, 14, 42, 132, 429, 1430], A)
 print(rec)
 EOF
 ```
+
+## 8. Fast Guillemet-Safe Memoized NDJSON Export (`Lean 4.33.1` -> Rust `nanoda_bin v0.4.33`)
+
+For deep Mathlib proofs or modules containing guillemet-quoted namespaces (`«...»`, e.g. `Arxiv.«2408.13346»`), use `tools/export_nanoda_ndjson_fast.lean` (`20x+` faster DAG-memoized `Name`/`Level`/`Expr` export):
+
+```bash
+# 1. Export declaration closure to Lean export format v3.1.0 NDJSON:
+lake env lean --run tools/export_nanoda_ndjson_fast.lean \
+  MyProject.MyModule /tmp/module_export.ndjson \
+  MyProject.main_theorem
+
+# 2. Re-check in zero-shared-code Rust nanoda_bin under a 2 GiB WSL cap:
+cat > /tmp/nanoda_config.json << 'EOF'
+{
+  "export_file_path": "/tmp/module_export.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 33554432,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true
+}
+EOF
+prlimit --rss=2147483648 -- nanoda_bin /tmp/nanoda_config.json
+```
+
+## 9. R64 GitHub-Wide Hostile Referee Novelty Gate
+
+Run ALL three live checks before claiming any "world-first" proof or disproof:
+
+```bash
+# Layer 1 — Live upstream main statement & category tag:
+gh api repos/google-deepmind/formal-conjectures/contents/FormalConjectures/Path/Target.lean \
+  --jq '.content' | base64 -d | grep -nE 'category|sorry|theorem '
+
+# Layer 2 — All upstream open AND closed PRs mentioning the target:
+gh pr list --repo google-deepmind/formal-conjectures --state all --search "TargetConjecture" --limit 30
+
+# Layer 3 — GitHub-wide public repository & code search (catches unsubmitted external Lean 4 proofs):
+gh search repos "TargetConjecture lean" --limit 20
+gh search code "target_theorem_identifier" --language Lean --limit 20
+```

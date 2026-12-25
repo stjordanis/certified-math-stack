@@ -167,6 +167,15 @@ in receipts.
 - Ground truths: the premise graph is the first literature stop (personalized-PageRank bridges from
   the problem node to papers/lemmas); "Open" flags on aggregator sites are advisory only — verify upstream
   (`sorry`-grep statements, merged-PR file lists, OEIS b-files, MathSciNet-grade citation).
+- **R64 GitHub-Wide Hostile Referee Novelty Gate (Mandatory Pre-Release Check):** Upstream `main`
+  open-problem labels and upstream PR lists are **necessary but NOT sufficient** to establish novelty.
+  An open conjecture still marked `@[category research open]` with `0` upstream PRs can already have
+  independent public Lean 4 proofs or refutations hosted in external GitHub repositories (as caught
+  during Hostile Referee #64 on `SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle`).
+  Before any novelty or "world-first" claim, execute all three live checks:
+  1. **Upstream `main` live state:** fetch the exact statement file at `HEAD` and verify `sorry` / category tags.
+  2. **Upstream open & closed PR sweep:** search both open and closed PRs on the target board by problem ID and theorem name.
+  3. **GitHub-wide repository & code search:** run `gh search repos` and `gh search code` across all public GitHub repositories for the conjecture name, theorem identifier, OEIS/arXiv ID, and distinctive witness parameters. If prior public single-kernel proofs exist, explicitly credit their authors and dates and restrict any priority claim strictly to what is genuinely new (e.g., end-to-end kernel closure removing external scripts, or first zero-shared-code Rust `nanoda_bin` dual-kernel certification).
 
 ## 7. Pre-release checklist (merge of Google's 3 pillars with ours)
 
@@ -175,10 +184,13 @@ in receipts.
 2. Exposition audit: the final write-up re-checked against the accepted proof (consolidation
    introduces errors; audit the *document*, not just the proof).
 3. Lean 4.33.1 formalization where feasible: 0 `sorry`, axioms ⊆ {propext, Classical.choice,
-   Quot.sound}, `native_decide`/reflection disclosed, nanoda_bin audit; pin + publish toolchain
-   and hashes.
-4. Attribution section names prior AND concurrent work; autonomy/significance labels + HAI
-   interaction card in the wave receipt; no novelty claim without a priority sweep.
+   Quot.sound}, `native_decide`/reflection disclosed, fast guillemet-safe memoized NDJSON export
+   (`tools/export_nanoda_ndjson_fast.lean`) + Rust `nanoda_bin` dual-kernel audit; pin + publish
+   toolchain and hashes.
+4. **R64 GitHub-Wide Novelty Gate & attribution:** live upstream `main` + upstream open/closed PRs +
+   GitHub-wide `gh search repos` / `gh search code` sweep completed; attribution section names prior
+   AND concurrent work; autonomy/significance labels + HAI interaction card in the wave receipt;
+   no novelty claim without a documented priority sweep.
 5. Abstention honored: if the verifier consensus is UNCERTAIN, ship "open, with verified
    partial ledger" (Tier 2/3 per MATH-INV), never a bluffed theorem.
 
